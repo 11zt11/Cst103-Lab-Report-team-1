@@ -86,7 +86,7 @@ if( price>0 ){
 
 /*
 ......
-/*
+*/
 ```
 
 ### 3.5 Other conventions
