@@ -23,15 +23,6 @@
 
 ### 3.1 Brace placement
 
-1.
-```c
-if (x > 0) {
-    do_something();
-} else {
-    do_other();
-}
-```
-
 2.
 ```c
 if (x > 0)
@@ -44,13 +35,6 @@ else
 }
 ```
 
-3.
-```c
-if (x > 0)
-  {
-    do_something();
-  }
-```
 
 ### 3.2 Indentation
 ```c
@@ -101,31 +85,21 @@ if( price>0 ){
 
 > Not settled either. The following are all common in C projects - choose one and use it consistently.
 
-### 4.1 snake_case (most common in C)
+### 4.1 snake_case : variable &function
 ```c
 int find_book_by_id(const Book books[], int count, const char *id);
 int max_books = 100;
 Book new_book;
 ```
 
-### 4.2 camelCase
-```c
-int findBookById(const Book books[], int count, const char *id);
-int maxBooks = 100;
-Book newBook;
-```
-
-### 4.3 PascalCase (often used for type names)
+### 4.3 PascalCase : Structure
 ```c
 typedef struct BookNode { ... } BookNode;
 int FindBookById(...);
 ```
 
-### 4.4 Hungarian notation (prefix encodes the type)
+### 4.4 Hungarian notation : Pointer
 ```c
-int nCount;        /* n = int */
-char *szTitle;     /* sz = null-terminated string */
-float fFine;       /* f = float */
 Book *pBook;       /* p = pointer */
 ```
 
