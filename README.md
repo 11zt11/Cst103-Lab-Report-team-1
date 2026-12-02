@@ -53,11 +53,6 @@ int total = count + 1;
 if (price > 0 && year < 2026) {
     ...
 }
-
-int total=count+1;
-if( price>0 ){
-    ...
-}
 ```
 
 ### 3.4 Comments
