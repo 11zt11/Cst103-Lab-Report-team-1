@@ -13,11 +13,11 @@
 
 | Name   | Student ID | Job |
 |--------|------------|-----|
-| Marwah | CST2609202 |     |
-| Yasser | CST2609207 |     |
-| Chen   | CST2609006 |     |
-| Li     | CST2609028 |     |
-| Tao    | ACC2509038 |     |
+| Marwah | CST2609202 |  1  |
+| Yasser | CST2609207 |  5  |
+| Chen   | CST2609006 |  4  |
+| Li     | CST2609028 |  3  |
+| Tao    | ACC2509038 |  2  |
 
 ## 3. Code style
 
