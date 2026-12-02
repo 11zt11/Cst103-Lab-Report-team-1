@@ -1,9 +1,9 @@
 
 
-1. Member responsible for Main function is responsible for the testing
-2. Member responsible for Display All Books, is also responsible for exit
+1. Member 1 responsible for Main function is responsible for the testing
+2. Member 2 responsible for Display All Books, is also responsible for exit
 
-Members 1 and 2 cooperate on report writing
+(Members 1 and 2 cooperate on report writing)
 
 Member 3 responsible for Add New Book is also responsible for Return Book
 
