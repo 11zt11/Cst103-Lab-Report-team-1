@@ -9,6 +9,23 @@ int add(int a, int b)
 }
 */
 
+struct member_records
+{
+    int id;
+    char name[50];
+    int borrowed_id[3]; // Array to store IDs of borrowed books
+    float outstanding_fine; 
+};
+
+struct book_records
+{
+    int id;
+    char title[100];
+    char author[50];
+    int total_copies;
+    int available_copies;
+};
+
 void register_new_member(struct member_records member)
 {
     // Implementation for registering a new  TODO
