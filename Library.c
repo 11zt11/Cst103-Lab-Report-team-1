@@ -10,29 +10,46 @@ int add(int a, int b)
 */
 
 /* Yasser */
-struct member_records
-{
-    int id;
-    char name[50];
-    int borrowed_id[3]; // Array to store IDs of borrowed books
-    float outstanding_fine; 
-};
 
-struct book_records
+void register_new_member(struct Member members[])
 {
-    int id;
-    char title[100];
-    char author[50];
-    int total_copies;
-    int available_copies;
-};
+    // Implementation for registering a new member
+    if (members[MAX_MEMBERS - 1].member_ID[0] == 0)
+    {
+        char temp[MAX_MEMBERS];
+        int index;
+        printf("Enter member ID: ");
+        scanf("%s", temp);
 
-void register_new_member(struct member_records member)
-{
-    // Implementation for registering a new  TODO
+        for (int i = 0; i < MAX_MEMBERS; i++)
+        {
+            if (strcmp(temp, members[i].member_ID) == 0)
+            {
+                printf("ID already exists. \n");
+                return;
+            }    
+            if (members[i].member_ID[0] == 0)
+            {
+                index = i;
+                break;
+            }
+        }
+
+        strcpy(members[index].member_ID, temp);
+
+        printf("Please enter member name: ");
+        scanf("%s", members[index].name);
+    
+        printf("\nMember registered successfully! \n");
+    }
+    else
+    {
+        printf("Member storage is full. \n");
+        return;
+    }   
 }
 
-void borrow_book(struct member_records member, struct book_records book)
+void borrow_book(struct Member member, struct Book book)
 {
     // Implementation for borrowing a book  TODO
 }

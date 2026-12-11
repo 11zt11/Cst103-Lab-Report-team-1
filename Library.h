@@ -47,15 +47,15 @@ typedef struct {
 
 /* ---------- DISPLAY ---------- */
 void print_Menu(void);
-void add_Book_Screen(Book books[], int *book_Count);
-void register_Member_Screen(Member members[], int *member_Count);
-void display_All_Books(Book books[], int book_Count);
-void search_Book_Screen(Book books[], int book_Count);
-void borrow_Book_Screen(Member members[], int member_Count, Book books[], int book_Count);
-void return_Book_Screen(Member members[], int member_Count, Book books[], int book_Count);
-void view_Member_Details(Member members[], int member_Count, Book books[], int book_Count);
-void pay_Fine_Screen(Member members[], int member_Count);
-void exit_Screen(void);
+void add_book_screen(Book books[], int *book_count);
+void register_member_screen(Member members[], int *member_count);
+void display_all_books(Book books[], int book_count);
+void search_book_screen(Book books[], int book_count);
+void borrow_book_screen(Member members[], int member_count, Book books[], int book_count);
+void return_book_screen(Member members[], int member_count, Book books[], int book_count);
+void view_member_details(Member members[], int member_count, Book books[], int book_count);
+void pay_fine_screen(Member members[], int member_count);
+void exit_screen(void);
 
 /* Shared input helper - main.c uses this to read the menu choice */
 int readInt(const char *prompt, int min, int max);
