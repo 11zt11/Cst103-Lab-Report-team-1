@@ -51,15 +51,22 @@ void register_new_member(struct Member members[])
 
 void borrow_book(struct Member members[], struct Book books[])
 {
-    // Implementation for borrowing a book  TODO
+    // Implementation for borrowing a book
     char member_check[NAME_LENGTH];
-    char temp_books[MAX_BORROW][TITLE_LENGTH];
+    char temp_books[TITLE_LENGTH];
     int books_borrowed = 0, index = -1; //to be used later
+
+    // getting user info and validating it
     while (1)
     {
-        int match = 1, fines = 0;
-        printf("Enter Member ID: ");
+        int match = 0, fines = 0;
+        printf("Enter Member ID (enter 1 to go back to main menu): ");
         scanf("%s", member_check);
+
+        if (strcmp(member_check, "1") == 0)
+        {
+            return;
+        }
         
         for (int i = 0; i < MAX_MEMBERS; i++)
         {
@@ -69,7 +76,7 @@ void borrow_book(struct Member members[], struct Book books[])
                 books_borrowed = 0;
                 index = i;
                 int j = 0;
-                while (j < MAX_BORROW && members[i].borrowed_ID[j][0] != 0)
+                while (j < MAX_BORROW && members[i].borrowed_IDs[j][0] != 0)
                 {
                     books_borrowed++;
                     j++;
@@ -83,11 +90,6 @@ void borrow_book(struct Member members[], struct Book books[])
                 }
 
                 break;
-            }
-            else
-            {
-                match = 0;
-                continue;
             }
         }
 
@@ -108,6 +110,69 @@ void borrow_book(struct Member members[], struct Book books[])
                 printf("\n Maximum allowed borrowed book capacity exceeded, you can not borrow more books. \n");
                 continue;
             }
+        break;
+    }
+
+    // getting book info and validating it
+
+    while (1)
+    {
+        int match = 0, valid = 1, number = -1;
+        printf("Please enter Book ID (Enter 1 to go back to main menu): ");
+        scanf("%s", temp_books);
+
+        if (strcmp(temp_books, "1") == 0)
+        {
+            return;
+        }
+
+        for (int i = 0; i < MAX_BOOKS; i++)
+        {
+            if (strcmp(temp_books, books[i].book_ID) == 0)
+            {
+                match = 1;
+                number = i;
+                if (books[i].available_copies <= 0)
+                {
+                    printf("No available copies of \"%s\"", books[i].title);
+                    valid = 0;
+                    break;
+                }
+                break;
+            }
+        }
+
+        for (int i = 0; i < MAX_BORROW; i++)
+        {
+            if (strcmp(temp_books, members[index].borrowed_IDs[i]) == 0)
+            {
+                printf("Book is already borrowed, can't borrow the same book again. \n");
+                valid = 0;
+            }
+        }
+
+        if (match == 0)
+        {
+            printf("No book found with the book ID. Please try again. \n");
+            continue;
+        }
+
+        if (valid == 1)
+        {
+            printf("The book \"%s\" is borrowed successfully. \n", books[number].title);
+            books[number].available_copies--;
+            
+            for (int i = 0; i < MAX_BORROW; i++)
+            {
+                if (members[index].borrowed_IDs[i][0] == 0)
+                {
+                    strcpy(members[index].borrowed_IDs[i], temp_books);
+                    break;
+                }
+            }
+
+        }
+
         break;
     }
 }
