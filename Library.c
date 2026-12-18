@@ -89,6 +89,26 @@ int find_member_by_id(const struct Member members[], int count, const char *id)
     return -1;
 }
 
+int read_id(char prompt[], char id[])
+{
+    while (1)
+        {
+            char leftover;
+            int extra = 0;
+            printf("%s", prompt);
+            if (scanf("%15s", id) != 1)
+                return 0;
+            while (scanf("%c", &leftover) == 1 && leftover != '\n')
+            {
+                if (leftover != ' ' && leftover != '\t' && leftover != '\r')
+                    extra = 1;
+            }
+            if (extra == 0)
+                return 1;
+            printf("Input is too long or contains spaces.\n");
+        }
+}
+
 int add_book(struct Book books[], int *book_count)
 {
     printf("\n");
@@ -623,26 +643,6 @@ int borrow_book(struct Member members[], struct Book books[], int book_count)
         }
         return 0;
     }
-}
-
-int read_id(char prompt[], char id[])
-{
-    while (1)
-        {
-            char leftover;
-            int extra = 0;
-            printf("%s", prompt);
-            if (scanf("%15s", id) != 1)
-                return 0;
-            while (scanf("%c", &leftover) == 1 && leftover != '\n')
-            {
-                if (leftover != ' ' && leftover != '\t' && leftover != '\r')
-                    extra = 1;
-            }
-            if (extra == 0)
-                return 1;
-            printf("Input is too long or contains spaces.\n");
-        }
 }
 
 void print_borrowed_books(const struct Member member,
