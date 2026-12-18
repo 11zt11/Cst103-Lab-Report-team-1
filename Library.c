@@ -20,29 +20,13 @@ int load_sample_books(struct Book books[])
     return count;
 }
 
-#define SCREEN_WIDTH 54
-#define TABLE_WIDTH 79
-
-static void print_line(char symbol, int width)
-{
-    for (int i = 0; i < width; i++)
-        printf("%c", symbol);
-    printf("\n");
-}
-
-static void display_heading(const char title[], int width)
-{
-    int padding = (width - (int)strlen(title)) / 2;
-    printf("\n");
-    print_line('=', width);
-    printf("%*s%s\n", padding, "", title);
-    print_line('=', width);
-}
-
 void display_menu(const struct Book books[], int book_count,
                   const struct Member members[])
 {
-    display_heading("CAMPUS LIBRARY BORROWING SYSTEM", SCREEN_WIDTH);
+    printf("\n");
+    printf("======================================================\n");
+    printf("           CAMPUS LIBRARY BORROWING SYSTEM\n");
+    printf("======================================================\n");
     int available = 0;
     int on_loan = 0;
     int registered = 0;
@@ -60,7 +44,7 @@ void display_menu(const struct Book books[], int book_count,
     printf("  Titles       Members       On loan       Available\n");
     printf("  %6d       %7d       %7d       %9d\n",
            book_count, registered, on_loan, available);
-    print_line('-', SCREEN_WIDTH);
+    printf("------------------------------------------------------\n");
     printf("  1. Add New Book\n");
     printf("  2. Register New Member\n");
     printf("  3. Display All Books\n");
@@ -70,19 +54,22 @@ void display_menu(const struct Book books[], int book_count,
     printf("  7. View Member Details\n");
     printf("  8. Pay Fine\n");
     printf("  0. Exit\n");
-    print_line('-', SCREEN_WIDTH);
+    printf("------------------------------------------------------\n");
 }
 
 void display_exit_message(struct Session session)
 {
-    display_heading("SESSION SUMMARY", SCREEN_WIDTH);
+    printf("\n");
+    printf("======================================================\n");
+    printf("                   SESSION SUMMARY\n");
+    printf("======================================================\n");
     printf("  Books added             %8d\n", session.books_added);
     printf("  Members registered      %8d\n", session.members_registered);
     printf("  Books borrowed          %8d\n", session.books_borrowed);
     printf("  Books returned          %8d\n", session.books_returned);
     printf("  Fines collected         RM %ld.%02ld\n",
            session.collected_cents / 100, session.collected_cents % 100);
-    print_line('-', SCREEN_WIDTH);
+    printf("------------------------------------------------------\n");
     printf("\nThank you for using Campus Library Borrowing System.\nGoodbye!\n");
 }
 
@@ -104,7 +91,10 @@ int find_member_by_id(const struct Member members[], int count, const char *id)
 
 int add_book(struct Book books[], int *book_count)
 {
-    display_heading("ADD NEW BOOK", SCREEN_WIDTH);
+    printf("\n");
+    printf("======================================================\n");
+    printf("                     ADD NEW BOOK\n");
+    printf("======================================================\n");
     struct Book book = {0};
 
     if (*book_count >= MAX_BOOKS)
@@ -218,7 +208,10 @@ int add_book(struct Book books[], int *book_count)
 
 int register_new_member(struct Member members[])
 {
-    display_heading("REGISTER NEW MEMBER", SCREEN_WIDTH);
+    printf("\n");
+    printf("======================================================\n");
+    printf("                 REGISTER NEW MEMBER\n");
+    printf("======================================================\n");
     printf("Enter 1 at an ID prompt to return to the menu.\n\n");
     while (1)
     {
@@ -310,7 +303,7 @@ int register_new_member(struct Member members[])
 void print_book_table_header(void)
 {
     printf("%-7s  %-39s  %-21s  %6s\n", "ID", "Title", "Author", "Avail");
-    print_line('-', TABLE_WIDTH);
+    printf("-------------------------------------------------------------------------------\n");
 }
 
 static int wrap_column(const char text[], int start, char line[], int width)
@@ -367,11 +360,14 @@ void print_book_row(const struct Book book)
 
 void display_all_books(const struct Book books[], int book_count)
 {
-    display_heading("LIST OF ALL BOOKS", TABLE_WIDTH);
+    printf("\n");
+    printf("===============================================================================\n");
+    printf("                               LIST OF ALL BOOKS\n");
+    printf("===============================================================================\n");
     print_book_table_header();
     for (int i = 0; i < book_count; i++)
         print_book_row(books[i]);
-    print_line('-', TABLE_WIDTH);
+    printf("-------------------------------------------------------------------------------\n");
     printf("Total Books: %d\n", book_count);
 }
 
@@ -383,13 +379,16 @@ static void lowercase(char text[])
 
 void search_books(const struct Book books[], int book_count)
 {
-    display_heading("SEARCH BOOK", SCREEN_WIDTH);
+    printf("\n");
+    printf("======================================================\n");
+    printf("                     SEARCH BOOK\n");
+    printf("======================================================\n");
     int choice;
     int found = 0;
     char query[TITLE_SIZE];
 
     printf("  1. Book ID\n  2. Title keyword\n");
-    print_line('-', SCREEN_WIDTH);
+    printf("------------------------------------------------------\n");
     while (1)
     {
         char end;
@@ -455,7 +454,10 @@ void search_books(const struct Book books[], int book_count)
         {
             if (found == 0)
             {
-                display_heading("SEARCH RESULTS", TABLE_WIDTH);
+                printf("\n");
+                printf("===============================================================================\n");
+                printf("                                SEARCH RESULTS\n");
+                printf("===============================================================================\n");
                 print_book_table_header();
             }
             print_book_row(books[i]);
@@ -466,7 +468,7 @@ void search_books(const struct Book books[], int book_count)
         printf("No book found.\n");
     else
     {
-        print_line('-', TABLE_WIDTH);
+        printf("-------------------------------------------------------------------------------\n");
         printf("%d book(s) found.\n", found);
     }
 }
@@ -489,7 +491,10 @@ static void print_loan_status(const struct Member member)
 
 int borrow_book(struct Member members[], struct Book books[], int book_count)
 {
-    display_heading("BORROW BOOK", SCREEN_WIDTH);
+    printf("\n");
+    printf("======================================================\n");
+    printf("                     BORROW BOOK\n");
+    printf("======================================================\n");
     printf("Enter 1 at an ID prompt to return to the menu.\n\n");
     char member_check[MEMBER_ID_SIZE];
     char temp_books[BOOK_ID_SIZE];
@@ -638,7 +643,7 @@ int borrow_book(struct Member members[], struct Book books[], int book_count)
                     strcpy(members[index].borrowed_book_ids[i], temp_books);
                     members[index].borrowed_count++;
                     books[number].available_copies--;
-                    print_line('-', SCREEN_WIDTH);
+                    printf("------------------------------------------------------\n");
                     printf("Book borrowed successfully.\nTitle            : %s\n",
                            books[number].title);
                     printf("Loan period      : %d days\n", LOAN_DAYS);
@@ -653,7 +658,7 @@ int borrow_book(struct Member members[], struct Book books[], int book_count)
 void print_borrowed_books(const struct Member member,
                           const struct Book books[], int book_count)
 {
-    print_line('-', SCREEN_WIDTH);
+    printf("------------------------------------------------------\n");
     printf("Borrowed Books:\n");
     if (member.borrowed_count == 0)
         printf("  None\n");
@@ -689,7 +694,10 @@ static void remove_borrowed_book(struct Member members[], int member_index,
 int return_book(struct Book books[], int book_count, struct Member members[],
                  int member_count)
 {
-    display_heading("RETURN BOOK", SCREEN_WIDTH);
+    printf("\n");
+    printf("======================================================\n");
+    printf("                     RETURN BOOK\n");
+    printf("======================================================\n");
     int selection;
     int days;
     char member_id[MEMBER_ID_SIZE];
@@ -774,7 +782,10 @@ int return_book(struct Book books[], int book_count, struct Member members[],
     members[member_index].outstanding_fine += fine;
     remove_borrowed_book(members, member_index, position);
     books[book_index].available_copies++;
-    display_heading("RETURN RECEIPT", SCREEN_WIDTH);
+    printf("\n");
+    printf("======================================================\n");
+    printf("                    RETURN RECEIPT\n");
+    printf("======================================================\n");
     printf("Member ID        : %s\n", members[member_index].id);
     printf("Book ID          : %s\n", books[book_index].id);
     char title[36];
@@ -785,23 +796,26 @@ int return_book(struct Book books[], int book_count, struct Member members[],
         pos = wrap_column(books[book_index].title, pos, title, 35);
         printf("%19s%s\n", "", title);
     }
-    print_line('-', SCREEN_WIDTH);
+    printf("------------------------------------------------------\n");
     printf("Loan period      : %d days\n", LOAN_DAYS);
     printf("Days kept        : %d\n", days);
     printf("Days overdue     : %d\n", late_days);
     printf("Daily fine       : RM %.2f\n", FINE_PER_DAY);
-    print_line('-', SCREEN_WIDTH);
+    printf("------------------------------------------------------\n");
     printf("Previous balance : RM %.2f\n", previous);
     printf("Fine charged     : RM %.2f\n", fine);
     printf("Outstanding fine : RM %.2f\n", members[member_index].outstanding_fine);
-    print_line('=', SCREEN_WIDTH);
+    printf("======================================================\n");
     return 1;
 }
 
 void view_member_details(const struct Book books[], int book_count,
                          const struct Member members[], int member_count)
 {
-    display_heading("MEMBER DETAILS", SCREEN_WIDTH);
+    printf("\n");
+    printf("======================================================\n");
+    printf("                    MEMBER DETAILS\n");
+    printf("======================================================\n");
     char member_id[MEMBER_ID_SIZE];
     while (1)
     {
@@ -828,7 +842,7 @@ void view_member_details(const struct Book books[], int book_count,
     }
     printf("Member name      : %s\n", members[index].name);
     print_borrowed_books(members[index], books, book_count);
-    print_line('-', SCREEN_WIDTH);
+    printf("------------------------------------------------------\n");
     print_loan_status(members[index]);
     printf("Outstanding fine : RM %.2f\n", members[index].outstanding_fine);
     if (members[index].outstanding_fine > 0)
@@ -837,7 +851,10 @@ void view_member_details(const struct Book books[], int book_count,
 
 long pay_fine(struct Member members[], int member_count)
 {
-    display_heading("PAY FINE", SCREEN_WIDTH);
+    printf("\n");
+    printf("======================================================\n");
+    printf("                       PAY FINE\n");
+    printf("======================================================\n");
     char member_id[MEMBER_ID_SIZE];
     while (1)
     {
@@ -904,7 +921,7 @@ long pay_fine(struct Member members[], int member_count)
         }
 
         members[index].outstanding_fine = (balance - payment) / 100.0;
-        print_line('-', SCREEN_WIDTH);
+        printf("------------------------------------------------------\n");
         printf("Payment received.\nOutstanding fine : RM %.2f\n",
                members[index].outstanding_fine);
         return payment;
