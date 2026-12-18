@@ -14,19 +14,20 @@ static int read_line(const char prompt[], char text[], int size)
         int length = 0;
         int too_long = 0;
         printf("%s", prompt);
-        int ch = getchar();
+        char ch;
+        int result = scanf("%c", &ch);
 
-        while (ch != '\n' && ch != EOF)
+        while (result == 1 && ch != '\n')
         {
             if (length < size - 1)
                 text[length++] = ch;
             else
                 too_long = 1;
-            ch = getchar();
+            result = scanf("%c", &ch);
         }
         text[length] = '\0';
 
-        if (ch == EOF && length == 0)
+        if (result != 1 && length == 0)
             return 0;
 
         int i = 0;
