@@ -114,16 +114,19 @@ int add_book(struct Book books[], int *book_count)
     }
     while (1)
     {
-        char end;
+        char ch;
+        int extra = 0;
         printf("Book ID          : ");
-        int result = scanf(" %15[^\n]%c", book.id, &end);
-        if (result == EOF)
+        if (scanf("%15s", book.id) != 1)
             return 0;
-        if (result == 1 || (result == 2 && end == '\n'))
+        while (scanf("%c", &ch) == 1 && ch != '\n')
+        {
+            if (ch != ' ' && ch != '\t' && ch != '\r')
+                extra = 1;
+        }
+        if (extra == 0)
             break;
-        scanf("%*[^\n]");
-        scanf("%*1[\n]");
-        printf("Input is too long.\n");
+        printf("Input is too long or contains spaces.\n");
     }
     if (strcmp(book.id, "1") == 0)
     {
@@ -137,29 +140,53 @@ int add_book(struct Book books[], int *book_count)
     }
     while (1)
     {
-        char end;
+        char ch;
+        int length = 0;
+        int too_long = 0;
         printf("Title            : ");
-        int result = scanf(" %99[^\n]%c", book.title, &end);
-        if (result == EOF)
+        if (scanf(" %c", &ch) != 1)
             return 0;
-        if (result == 1 || (result == 2 && end == '\n'))
+        while (ch != '\n')
+        {
+            if (length < TITLE_SIZE - 1)
+            {
+                book.title[length] = ch;
+                length++;
+            }
+            else
+                too_long = 1;
+            if (scanf("%c", &ch) != 1)
+                break;
+        }
+        book.title[length] = '\0';
+        if (too_long == 0)
             break;
-        scanf("%*[^\n]");
-        scanf("%*1[\n]");
         printf("Input is too long.\n");
     }
 
     while (1)
     {
-        char end;
+        char ch;
+        int length = 0;
+        int too_long = 0;
         printf("Author           : ");
-        int result = scanf(" %79[^\n]%c", book.author, &end);
-        if (result == EOF)
+        if (scanf(" %c", &ch) != 1)
             return 0;
-        if (result == 1 || (result == 2 && end == '\n'))
+        while (ch != '\n')
+        {
+            if (length < AUTHOR_SIZE - 1)
+            {
+                book.author[length] = ch;
+                length++;
+            }
+            else
+                too_long = 1;
+            if (scanf("%c", &ch) != 1)
+                break;
+        }
+        book.author[length] = '\0';
+        if (too_long == 0)
             break;
-        scanf("%*[^\n]");
-        scanf("%*1[\n]");
         printf("Input is too long.\n");
     }
 
@@ -170,16 +197,15 @@ int add_book(struct Book books[], int *book_count)
         int result = scanf("%4d", &book.total_copies);
         if (result == EOF)
             return 0;
-        scanf("%*[ \t\r]");
-        int tail = scanf("%c", &end);
-        if (result == 1 && (tail == EOF || end == '\n') &&
+        int extra = 0;
+        while (scanf("%c", &end) == 1 && end != '\n')
+        {
+            if (end != ' ' && end != '\t' && end != '\r')
+                extra = 1;
+        }
+        if (result == 1 && extra == 0 &&
             book.total_copies >= MIN_COPIES && book.total_copies <= MAX_COPIES)
             break;
-        if (tail == 1 && end != '\n')
-        {
-            scanf("%*[^\n]");
-            scanf("%*1[\n]");
-        }
         printf("Enter a whole number from %d to %d.\n", MIN_COPIES, MAX_COPIES);
     }
 
@@ -203,16 +229,19 @@ int register_new_member(struct Member members[])
 
             while (1)
             {
-                char end;
+                char ch;
+                int extra = 0;
                 printf("Member ID        : ");
-                int result = scanf(" %15[^\n]%c", temp, &end);
-                if (result == EOF)
+                if (scanf("%15s", temp) != 1)
                     return 0;
-                if (result == 1 || (result == 2 && end == '\n'))
+                while (scanf("%c", &ch) == 1 && ch != '\n')
+                {
+                    if (ch != ' ' && ch != '\t' && ch != '\r')
+                        extra = 1;
+                }
+                if (extra == 0)
                     break;
-                scanf("%*[^\n]");
-                scanf("%*1[\n]");
-                printf("Input is too long.\n");
+                printf("Input is too long or contains spaces.\n");
             }
 
             if (strcmp(temp, "1") == 0)
@@ -242,15 +271,27 @@ int register_new_member(struct Member members[])
 
             while (1)
             {
-                char end;
+                char ch;
+                int length = 0;
+                int too_long = 0;
                 printf("Member name      : ");
-                int result = scanf(" %79[^\n]%c", members[index].name, &end);
-                if (result == EOF)
+                if (scanf(" %c", &ch) != 1)
                     return 0;
-                if (result == 1 || (result == 2 && end == '\n'))
+                while (ch != '\n')
+                {
+                    if (length < MEMBER_NAME_SIZE - 1)
+                    {
+                        members[index].name[length] = ch;
+                        length++;
+                    }
+                    else
+                        too_long = 1;
+                    if (scanf("%c", &ch) != 1)
+                        break;
+                }
+                members[index].name[length] = '\0';
+                if (too_long == 0)
                     break;
-                scanf("%*[^\n]");
-                scanf("%*1[\n]");
                 printf("Input is too long.\n");
             }
 
@@ -356,30 +397,41 @@ void search_books(const struct Book books[], int book_count)
         int result = scanf("%4d", &choice);
         if (result == EOF)
             return;
-        scanf("%*[ \t\r]");
-        int tail = scanf("%c", &end);
-        if (result == 1 && (tail == EOF || end == '\n') &&
+        int extra = 0;
+        while (scanf("%c", &end) == 1 && end != '\n')
+        {
+            if (end != ' ' && end != '\t' && end != '\r')
+                extra = 1;
+        }
+        if (result == 1 && extra == 0 &&
             choice >= 1 && choice <= 2)
             break;
-        if (tail == 1 && end != '\n')
-        {
-            scanf("%*[^\n]");
-            scanf("%*1[\n]");
-        }
         printf("Enter a whole number from %d to %d.\n", 1, 2);
     }
     const char *prompt = choice == 1 ? "Book ID          : " : "Title keyword    : ";
     while (1)
     {
-        char end;
+        char ch;
+        int length = 0;
+        int too_long = 0;
         printf("%s", prompt);
-        int result = scanf(" %99[^\n]%c", query, &end);
-        if (result == EOF)
+        if (scanf(" %c", &ch) != 1)
             return;
-        if (result == 1 || (result == 2 && end == '\n'))
+        while (ch != '\n')
+        {
+            if (length < TITLE_SIZE - 1)
+            {
+                query[length] = ch;
+                length++;
+            }
+            else
+                too_long = 1;
+            if (scanf("%c", &ch) != 1)
+                break;
+        }
+        query[length] = '\0';
+        if (too_long == 0)
             break;
-        scanf("%*[^\n]");
-        scanf("%*1[\n]");
         printf("Input is too long.\n");
     }
 
@@ -449,16 +501,19 @@ int borrow_book(struct Member members[], struct Book books[], int book_count)
 
         while (1)
         {
-            char end;
+            char ch;
+            int extra = 0;
             printf("Member ID        : ");
-            int result = scanf(" %15[^\n]%c", member_check, &end);
-            if (result == EOF)
+            if (scanf("%15s", member_check) != 1)
                 return 0;
-            if (result == 1 || (result == 2 && end == '\n'))
+            while (scanf("%c", &ch) == 1 && ch != '\n')
+            {
+                if (ch != ' ' && ch != '\t' && ch != '\r')
+                    extra = 1;
+            }
+            if (extra == 0)
                 break;
-            scanf("%*[^\n]");
-            scanf("%*1[\n]");
-            printf("Input is too long.\n");
+            printf("Input is too long or contains spaces.\n");
         }
 
         if (strcmp(member_check, "1") == 0)
@@ -519,16 +574,19 @@ int borrow_book(struct Member members[], struct Book books[], int book_count)
 
         while (1)
         {
-            char end;
+            char ch;
+            int extra = 0;
             printf("Book ID          : ");
-            int result = scanf(" %15[^\n]%c", temp_books, &end);
-            if (result == EOF)
+            if (scanf("%15s", temp_books) != 1)
                 return 0;
-            if (result == 1 || (result == 2 && end == '\n'))
+            while (scanf("%c", &ch) == 1 && ch != '\n')
+            {
+                if (ch != ' ' && ch != '\t' && ch != '\r')
+                    extra = 1;
+            }
+            if (extra == 0)
                 break;
-            scanf("%*[^\n]");
-            scanf("%*1[\n]");
-            printf("Input is too long.\n");
+            printf("Input is too long or contains spaces.\n");
         }
 
         if (strcmp(temp_books, "1") == 0)
@@ -637,16 +695,19 @@ int return_book(struct Book books[], int book_count, struct Member members[],
     char member_id[MEMBER_ID_SIZE];
     while (1)
     {
-        char end;
+        char ch;
+        int extra = 0;
         printf("Member ID        : ");
-        int result = scanf(" %15[^\n]%c", member_id, &end);
-        if (result == EOF)
+        if (scanf("%15s", member_id) != 1)
             return 0;
-        if (result == 1 || (result == 2 && end == '\n'))
+        while (scanf("%c", &ch) == 1 && ch != '\n')
+        {
+            if (ch != ' ' && ch != '\t' && ch != '\r')
+                extra = 1;
+        }
+        if (extra == 0)
             break;
-        scanf("%*[^\n]");
-        scanf("%*1[\n]");
-        printf("Input is too long.\n");
+        printf("Input is too long or contains spaces.\n");
     }
 
     int member_index = find_member_by_id(members, member_count, member_id);
@@ -667,16 +728,15 @@ int return_book(struct Book books[], int book_count, struct Member members[],
         int result = scanf("%4d", &selection);
         if (result == EOF)
             return 0;
-        scanf("%*[ \t\r]");
-        int tail = scanf("%c", &end);
-        if (result == 1 && (tail == EOF || end == '\n') &&
+        int extra = 0;
+        while (scanf("%c", &end) == 1 && end != '\n')
+        {
+            if (end != ' ' && end != '\t' && end != '\r')
+                extra = 1;
+        }
+        if (result == 1 && extra == 0 &&
             selection >= 1 && selection <= members[member_index].borrowed_count)
             break;
-        if (tail == 1 && end != '\n')
-        {
-            scanf("%*[^\n]");
-            scanf("%*1[\n]");
-        }
         printf("Enter a whole number from %d to %d.\n", 1, members[member_index].borrowed_count);
     }
 
@@ -687,16 +747,15 @@ int return_book(struct Book books[], int book_count, struct Member members[],
         int result = scanf("%4d", &days);
         if (result == EOF)
             return 0;
-        scanf("%*[ \t\r]");
-        int tail = scanf("%c", &end);
-        if (result == 1 && (tail == EOF || end == '\n') &&
+        int extra = 0;
+        while (scanf("%c", &end) == 1 && end != '\n')
+        {
+            if (end != ' ' && end != '\t' && end != '\r')
+                extra = 1;
+        }
+        if (result == 1 && extra == 0 &&
             days >= MIN_KEEP_DAYS && days <= MAX_KEEP_DAYS)
             break;
-        if (tail == 1 && end != '\n')
-        {
-            scanf("%*[^\n]");
-            scanf("%*1[\n]");
-        }
         printf("Enter a whole number from %d to %d.\n", MIN_KEEP_DAYS, MAX_KEEP_DAYS);
     }
 
@@ -746,16 +805,19 @@ void view_member_details(const struct Book books[], int book_count,
     char member_id[MEMBER_ID_SIZE];
     while (1)
     {
-        char end;
+        char ch;
+        int extra = 0;
         printf("Member ID        : ");
-        int result = scanf(" %15[^\n]%c", member_id, &end);
-        if (result == EOF)
+        if (scanf("%15s", member_id) != 1)
             return;
-        if (result == 1 || (result == 2 && end == '\n'))
+        while (scanf("%c", &ch) == 1 && ch != '\n')
+        {
+            if (ch != ' ' && ch != '\t' && ch != '\r')
+                extra = 1;
+        }
+        if (extra == 0)
             break;
-        scanf("%*[^\n]");
-        scanf("%*1[\n]");
-        printf("Input is too long.\n");
+        printf("Input is too long or contains spaces.\n");
     }
 
     int index = find_member_by_id(members, member_count, member_id);
@@ -779,16 +841,19 @@ long pay_fine(struct Member members[], int member_count)
     char member_id[MEMBER_ID_SIZE];
     while (1)
     {
-        char end;
+        char ch;
+        int extra = 0;
         printf("Member ID        : ");
-        int result = scanf(" %15[^\n]%c", member_id, &end);
-        if (result == EOF)
+        if (scanf("%15s", member_id) != 1)
             return 0;
-        if (result == 1 || (result == 2 && end == '\n'))
+        while (scanf("%c", &ch) == 1 && ch != '\n')
+        {
+            if (ch != ' ' && ch != '\t' && ch != '\r')
+                extra = 1;
+        }
+        if (extra == 0)
             break;
-        scanf("%*[^\n]");
-        scanf("%*1[\n]");
-        printf("Input is too long.\n");
+        printf("Input is too long or contains spaces.\n");
     }
 
     int index = find_member_by_id(members, member_count, member_id);
@@ -811,15 +876,14 @@ long pay_fine(struct Member members[], int member_count)
         int result = scanf("%10lf", &amount);
         if (result == EOF)
             return 0;
-        scanf("%*[ \t\r]");
-        int tail = scanf("%c", &end);
-        if (tail == 1 && end != '\n')
+        int extra = 0;
+        while (scanf("%c", &end) == 1 && end != '\n')
         {
-            scanf("%*[^\n]");
-            scanf("%*1[\n]");
+            if (end != ' ' && end != '\t' && end != '\r')
+                extra = 1;
         }
 
-        if (result != 1 || (tail != EOF && end != '\n') || !(amount > 0))
+        if (result != 1 || extra == 1 || !(amount > 0))
         {
             printf("Enter a positive amount with at most two decimal places.\n");
             continue;

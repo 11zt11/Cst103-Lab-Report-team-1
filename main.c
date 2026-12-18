@@ -22,16 +22,15 @@ int main(void)
                 choice = MENU_EXIT;
                 break;
             }
-            scanf("%*[ \t\r]");
-            int tail = scanf("%c", &end);
-            if (result == 1 && (tail == EOF || end == '\n') &&
+            int extra = 0;
+            while (scanf("%c", &end) == 1 && end != '\n')
+            {
+                if (end != ' ' && end != '\t' && end != '\r')
+                    extra = 1;
+            }
+            if (result == 1 && extra == 0 &&
                 choice >= MENU_EXIT && choice <= MENU_PAY_FINE)
                 break;
-            if (tail == 1 && end != '\n')
-            {
-                scanf("%*[^\n]");
-                scanf("%*1[\n]");
-            }
             printf("Enter a whole number from %d to %d.\n", MENU_EXIT, MENU_PAY_FINE);
         }
         if (choice == MENU_EXIT)
