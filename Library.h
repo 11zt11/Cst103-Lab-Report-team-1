@@ -60,7 +60,6 @@ enum MenuChoice
 int load_sample_books(struct Book books[]);
 void display_menu(const struct Book books[], int book_count,
                   const struct Member members[]);
-int read_menu_choice(int *choice);
 void display_exit_message(struct Session session);
 
 int add_book(struct Book books[], int *book_count);

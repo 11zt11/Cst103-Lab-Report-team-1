@@ -1,4 +1,5 @@
 #include "Library.h"
+#include <stdio.h>
 
 int main(void)
 {
@@ -11,7 +12,29 @@ int main(void)
     while (1)
     {
         display_menu(books, book_count, members);
-        if (!read_menu_choice(&choice) || choice == MENU_EXIT)
+        while (1)
+        {
+            char end;
+            printf("Enter your choice: ");
+            int result = scanf("%4d", &choice);
+            if (result == EOF)
+            {
+                choice = MENU_EXIT;
+                break;
+            }
+            scanf("%*[ \t\r]");
+            int tail = scanf("%c", &end);
+            if (result == 1 && (tail == EOF || end == '\n') &&
+                choice >= MENU_EXIT && choice <= MENU_PAY_FINE)
+                break;
+            if (tail == 1 && end != '\n')
+            {
+                scanf("%*[^\n]");
+                scanf("%*1[\n]");
+            }
+            printf("Enter a whole number from %d to %d.\n", MENU_EXIT, MENU_PAY_FINE);
+        }
+        if (choice == MENU_EXIT)
             break;
 
         switch (choice)
