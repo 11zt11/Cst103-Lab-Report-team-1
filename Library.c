@@ -229,39 +229,55 @@ int register_new_member(struct Member members[])
 {
     display_heading("REGISTER NEW MEMBER", SCREEN_WIDTH);
     printf("Enter " BACK_TO_MENU_KEY " at an ID prompt to return to the menu.\n\n");
-    int free_slot = 0;
-    while (free_slot < MAX_MEMBERS && members[free_slot].id[0] != '\0')
-        free_slot++;
-
-    if (free_slot == MAX_MEMBERS)
+    while (1)
     {
-        printf("Member storage is full.\n");
-        return 0;
-    }
-
-    struct Member member = {0};
-
-    while (read_line("Member ID        : ",
-                     member.id, sizeof member.id))
-    {
-        if (strcmp(member.id, BACK_TO_MENU_KEY) == 0)
-            return 0;
-
-        if (find_member_by_id(members, MAX_MEMBERS, member.id) != -1)
+        if (members[MAX_MEMBERS - 1].id[0] == 0)
         {
-            printf("ID already exists.\n");
-            continue;
+            char temp[MEMBER_ID_SIZE];
+            int index = -1, valid = 1;
+
+            if (!read_line("Member ID        : ", temp, sizeof temp))
+                return 0;
+
+            if (strcmp(temp, BACK_TO_MENU_KEY) == 0)
+            {
+                return 0;
+            }
+
+            for (int i = 0; i < MAX_MEMBERS; i++)
+            {
+                if (strcmp(temp, members[i].id) == 0)
+                {
+                    printf("ID already exists.\n");
+                    valid = 0;
+                    break;
+                }
+                if (members[i].id[0] == 0)
+                {
+                    index = i;
+                    break;
+                }
+            }
+
+            if (valid == 0)
+            {
+                continue;
+            }
+
+            if (!read_line("Member name      : ", members[index].name,
+                           sizeof members[index].name))
+                return 0;
+
+            strcpy(members[index].id, temp);
+            printf("\nMember registered successfully!\n");
+            return 1;
         }
-
-        if (!read_line("Member name      : ", member.name,
-                       sizeof member.name))
+        else
+        {
+            printf("Member storage is full.\n");
             return 0;
-
-        members[free_slot] = member;
-        printf("\nMember registered successfully!\n");
-        return 1;
+        }
     }
-    return 0;
 }
 
 void print_book_table_header(void)
@@ -409,31 +425,62 @@ int borrow_book(struct Member members[], struct Book books[], int book_count)
 {
     display_heading("BORROW BOOK", SCREEN_WIDTH);
     printf("Enter " BACK_TO_MENU_KEY " at an ID prompt to return to the menu.\n\n");
-    char member_id[MEMBER_ID_SIZE];
-    int member_index;
+    char member_check[MEMBER_ID_SIZE];
+    char temp_books[BOOK_ID_SIZE];
+    int books_borrowed = 0, index = -1;
 
     while (1)
     {
-        if (!read_line("Member ID        : ",
-                       member_id, sizeof member_id) ||
-            strcmp(member_id, BACK_TO_MENU_KEY) == 0)
+        int match = 0, fines = 0;
+
+        if (!read_line("Member ID        : ", member_check, sizeof member_check))
             return 0;
 
-        member_index = find_member_by_id(members, MAX_MEMBERS, member_id);
-        if (member_index == -1)
+        if (strcmp(member_check, BACK_TO_MENU_KEY) == 0)
+        {
+            return 0;
+        }
+
+        for (int i = 0; i < MAX_MEMBERS; i++)
+        {
+            if (strcmp(member_check, members[i].id) == 0)
+            {
+                match = 1;
+                books_borrowed = 0;
+                index = i;
+
+                int j = 0;
+                while (j < MAX_BORROW && members[i].borrowed_book_ids[j][0] != 0)
+                {
+                    books_borrowed++;
+                    j++;
+                }
+
+                printf("Member name      : %s\n", members[i].name);
+                print_loan_status(members[i]);
+
+                if (members[i].outstanding_fine > 0)
+                {
+                    fines = 1;
+                }
+
+                break;
+            }
+        }
+
+        if (match == 0)
         {
             printf("No member found with the member ID. Please try again.\n");
             continue;
         }
 
-        printf("Member name      : %s\n", members[member_index].name);
-        print_loan_status(members[member_index]);
-        if (members[member_index].outstanding_fine > 0)
+        if (fines == 1)
         {
             printf("Please pay the outstanding fine before borrowing.\n");
             continue;
         }
-        if (members[member_index].borrowed_count == MAX_BORROW)
+
+        if (books_borrowed == MAX_BORROW)
         {
             printf("Borrow limit reached.\n");
             continue;
@@ -441,46 +488,72 @@ int borrow_book(struct Member members[], struct Book books[], int book_count)
         break;
     }
 
-    char book_id[BOOK_ID_SIZE];
-
-    while (read_line("Book ID          : ",
-                     book_id, sizeof book_id))
+    while (1)
     {
-        if (strcmp(book_id, BACK_TO_MENU_KEY) == 0)
+        int match = 0, valid = 1, number = -1;
+
+        if (!read_line("Book ID          : ", temp_books, sizeof temp_books))
             return 0;
 
-        int book_index = find_book_by_id(books, book_count, book_id);
-        if (book_index == -1)
+        if (strcmp(temp_books, BACK_TO_MENU_KEY) == 0)
+        {
+            return 0;
+        }
+
+        for (int i = 0; i < book_count; i++)
+        {
+            if (strcmp(temp_books, books[i].id) == 0)
+            {
+                match = 1;
+                number = i;
+
+                if (books[i].available_copies <= 0)
+                {
+                    printf("No available copies of \"%s\".\n", books[i].title);
+                    valid = 0;
+                    break;
+                }
+                break;
+            }
+        }
+
+        if (valid == 0)
+            return 0;
+
+        for (int i = 0; i < MAX_BORROW; i++)
+        {
+            if (strcmp(temp_books, members[index].borrowed_book_ids[i]) == 0)
+            {
+                printf("You already borrowed this book.\n");
+                valid = 0;
+            }
+        }
+
+        if (match == 0)
         {
             printf("No book found with the book ID. Please try again.\n");
             continue;
         }
 
-        if (books[book_index].available_copies <= 0)
+        if (valid == 1)
         {
-            printf("No available copies of \"%s\".\n", books[book_index].title);
-            return 0;
-        }
-
-        for (int i = 0; i < members[member_index].borrowed_count; i++)
-        {
-            if (strcmp(book_id, members[member_index].borrowed_book_ids[i]) == 0)
+            for (int i = 0; i < MAX_BORROW; i++)
             {
-                printf("You already borrowed this book.\n");
-                return 0;
+                if (members[index].borrowed_book_ids[i][0] == 0)
+                {
+                    strcpy(members[index].borrowed_book_ids[i], temp_books);
+                    members[index].borrowed_count++;
+                    books[number].available_copies--;
+                    print_line('-', SCREEN_WIDTH);
+                    printf("Book borrowed successfully.\nTitle            : %s\n",
+                           books[number].title);
+                    printf("Loan period      : %d days\n", LOAN_DAYS);
+                    return 1;
+                }
             }
         }
-
-        int slot = members[member_index].borrowed_count;
-        strcpy(members[member_index].borrowed_book_ids[slot], books[book_index].id);
-        books[book_index].available_copies--;
-        members[member_index].borrowed_count++;
-        print_line('-', SCREEN_WIDTH);
-        printf("Book borrowed successfully.\nTitle            : %s\nLoan period      : %d days\n",
-               books[book_index].title, LOAN_DAYS);
-        return 1;
+        return 0;
     }
-    return 0;
 }
 
 void print_borrowed_books(const struct Member member,
