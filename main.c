@@ -14,7 +14,6 @@ int main(void)
         display_menu(books, book_count, members);
         while (1)
         {
-            char end;
             printf("Enter your choice: ");
             int result = scanf("%4d", &choice);
             if (result == EOF)
@@ -22,12 +21,7 @@ int main(void)
                 choice = MENU_EXIT;
                 break;
             }
-            int extra = 0;
-            while (scanf("%c", &end) == 1 && end != '\n')
-            {
-                if (end != ' ' && end != '\t' && end != '\r')
-                    extra = 1;
-            }
+            int extra = check_extra_input();
             if (result == 1 && extra == 0 &&
                 choice >= MENU_EXIT && choice <= MENU_PAY_FINE)
                 break;

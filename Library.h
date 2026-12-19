@@ -73,6 +73,9 @@ void view_member_details(const struct Book books[], int book_count,
                          const struct Member members[], int member_count);
 long pay_fine(struct Member members[], int member_count);
 
+int check_extra_input(void);
+int read_id(char prompt[], char id[]);
+
 int find_book_by_id(const struct Book books[], int count, const char *id);
 int find_member_by_id(const struct Member members[], int count, const char *id);
 
