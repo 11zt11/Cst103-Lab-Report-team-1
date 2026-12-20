@@ -595,6 +595,7 @@ int borrow_book(struct Member members[], struct Book books[], int book_count)
             {
                 printf("You already borrowed this book.\n");
                 valid = 0;
+                break;
             }
         }
 
