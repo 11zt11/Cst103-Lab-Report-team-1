@@ -14,7 +14,7 @@ int load_sample_books(struct Book books[])
         {"B1004", "C Programming: A Modern Approach", "King", 2, 2},
         {"B1005", "The C Programming Language", "Kernighan and Ritchie", 4, 4}
     };
-    int count = (int)(sizeof samples / sizeof samples[0]);
+    int count = sizeof(samples) / sizeof(samples[0]);
     for (int i = 0; i < count; i++)
         books[i] = samples[i];
     return count;
@@ -195,7 +195,7 @@ int add_book(struct Book books[], int *book_count)
     while (1)
     {
         printf("Copies (1-10)    : ");
-        int result = scanf("%4d", &book.total_copies);
+        int result = scanf("%d", &book.total_copies);
         if (result == EOF)
             return 0;
         int extra = check_extra_input();
@@ -226,7 +226,7 @@ int register_new_member(struct Member members[])
             char temp[MEMBER_ID_SIZE];
             int index = -1, valid = 1;
 
-            int status = read_id("Member ID          : ", temp);
+            int status = read_id("Member ID        : ", temp);
         
             if (status == 0)
             {
@@ -323,10 +323,10 @@ void display_all_books(const struct Book books[], int book_count)
     printf("Total Books: %d\n", book_count);
 }
 
-static void lowercase(char text[])
+void lowercase(char text[])
 {
     for (int i = 0; text[i] != '\0'; i++)
-        text[i] = tolower((unsigned char)text[i]);
+        text[i] = tolower(text[i]);
 }
 
 void search_books(const struct Book books[], int book_count)
@@ -344,7 +344,7 @@ void search_books(const struct Book books[], int book_count)
     while (1)
     {
         printf("Search option    : ");
-        int result = scanf("%4d", &choice);
+        int result = scanf("%d", &choice);
         if (result == EOF)
             return;
         int extra = check_extra_input();
@@ -392,8 +392,10 @@ void search_books(const struct Book books[], int book_count)
     {
         int match = 0;
         if (choice == 1)
+        {
             if (strcmp(books[i].id, query) == 0)
                 match = 1;
+        }
         else
         {
             char title[TITLE_SIZE];
@@ -426,7 +428,7 @@ void search_books(const struct Book books[], int book_count)
     }
 }
 
-static void print_loan_status(const struct Member member)
+void print_loan_status(const struct Member member)
 {
     printf("Borrowing limit  : [");
     for (int i = 0; i < MAX_BORROW; i++)
@@ -614,7 +616,7 @@ void print_borrowed_books(const struct Member member,
 }
 
 
-static void remove_borrowed_book(struct Member members[], int member_index,
+void remove_borrowed_book(struct Member members[], int member_index,
                                  int position)
 {
     int last = members[member_index].borrowed_count - 1;
@@ -654,7 +656,7 @@ int return_book(struct Book books[], int book_count, struct Member members[],
     while (1)
     {
         printf("\nBook number      : ");
-        int result = scanf("%4d", &selection);
+        int result = scanf("%d", &selection);
         if (result == EOF)
             return 0;
         int extra = check_extra_input();
@@ -667,7 +669,7 @@ int return_book(struct Book books[], int book_count, struct Member members[],
     while (1)
     {
         printf("Days kept (1-365): ");
-        int result = scanf("%4d", &days);
+        int result = scanf("%d", &days);
         if (result == EOF)
             return 0;
         int extra = check_extra_input();
@@ -769,7 +771,7 @@ long pay_fine(struct Member members[], int member_count)
     {
         double amount;
         printf("Payment amount   : RM ");
-        int result = scanf("%10lf", &amount);
+        int result = scanf("%lf", &amount);
         if (result == EOF)
             return 0;
         int extra = check_extra_input();

@@ -15,7 +15,7 @@ int main(void)
         while (1)
         {
             printf("Enter your choice: ");
-            int result = scanf("%4d", &choice);
+            int result = scanf("%d", &choice);
             if (result == EOF)
             {
                 choice = MENU_EXIT;
