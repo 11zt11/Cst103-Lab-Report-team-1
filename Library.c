@@ -353,7 +353,12 @@ void search_books(const struct Book books[], int book_count)
             break;
         printf("Enter a whole number from %d to %d.\n", 1, 2);
     }
-    const char *prompt = choice == 1 ? "Book ID          : " : "Title keyword    : ";
+    const char *prompt;
+    if (choice == 1)
+        prompt = "Book ID          : ";
+    else
+        prompt = "Title keyword    : ";
+    
     while (1)
     {
         char ch;
@@ -385,15 +390,17 @@ void search_books(const struct Book books[], int book_count)
 
     for (int i = 0; i < book_count; i++)
     {
-        int match;
+        int match = 0;
         if (choice == 1)
-            match = strcmp(books[i].id, query) == 0;
+            if (strcmp(books[i].id, query) == 0)
+                match = 1;
         else
         {
             char title[TITLE_SIZE];
             strcpy(title, books[i].title);
             lowercase(title);
-            match = strstr(title, query) != NULL;
+            if (strstr(title, query) != NULL)
+                match = 1;
         }
 
         if (match)
@@ -423,7 +430,11 @@ static void print_loan_status(const struct Member member)
 {
     printf("Borrowing limit  : [");
     for (int i = 0; i < MAX_BORROW; i++)
-        printf("%c", i < member.borrowed_count ? '#' : '-');
+        if (i < member.borrowed_count)
+            printf("#");
+        else
+            printf("-");
+
     printf("] %d/%d\n", member.borrowed_count, MAX_BORROW);
 
     printf("Account status   : ");
@@ -593,7 +604,11 @@ void print_borrowed_books(const struct Member member,
     {
         const char *id = member.borrowed_book_ids[i];
         int index = find_book_by_id(books, book_count, id);
-        const char *title = index == -1 ? "(title unavailable)" : books[index].title;
+        const char *title;
+        if (index == -1)
+            title = "(title unavailable)";
+        else
+            title = books[index].title;
         printf(" %d. %-15s  %s\n", i + 1, id, title);
     }
 }
@@ -671,7 +686,12 @@ int return_book(struct Book books[], int book_count, struct Member members[],
         return 0;
     }
 
-    int late_days = days > LOAN_DAYS ? days - LOAN_DAYS : 0;
+    int late_days;
+    if (days > LOAN_DAYS)
+        late_days = days - LOAN_DAYS;
+    else
+        late_days = 0;
+
     double fine = late_days * FINE_PER_DAY;
     double previous = members[member_index].outstanding_fine;
     members[member_index].outstanding_fine += fine;
