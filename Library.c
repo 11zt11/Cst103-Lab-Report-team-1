@@ -838,8 +838,7 @@ long pay_fine(struct Member members[], int member_count)
 
         // Tao Zirui - ACC2509038
         long payment = (long)(amount * 100 + 0.5);
-        if (payment == 0 || amount * 100 < payment - 0.000001 ||
-            amount * 100 > payment + 0.000001)
+        if (amount != payment / 100.0)
         {
             printf("Enter a positive amount with at most two decimal places.\n");
             continue;
