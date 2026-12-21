@@ -4,9 +4,10 @@
 #include <stdio.h>
 #include <string.h>
 
-
+// Tao Zirui - ACC2509038
 int load_sample_books(struct Book books[])
 {
+    // loading 5 sample books and returns how many 
     const struct Book samples[] = {
         {"B1001", "The Book of C", "Dhingra", 3, 3},
         {"B1002", "C Pocket Primer", "Campesato", 1, 1},
@@ -20,9 +21,11 @@ int load_sample_books(struct Book books[])
     return count;
 }
 
+// Altahan Marwah - CST2609202
 void display_menu(const struct Book books[], int book_count,
                   const struct Member members[])
 {
+    //displays main menu and displays current totals
     printf("\n");
     printf("======================================================\n");
     printf("           CAMPUS LIBRARY BORROWING SYSTEM\n");
@@ -57,8 +60,10 @@ void display_menu(const struct Book books[], int book_count,
     printf("------------------------------------------------------\n");
 }
 
+// Tao Zirui - ACC2509038
 void display_exit_message(struct Session session)
 {
+    // prints session totals and thank you message
     printf("\n");
     printf("======================================================\n");
     printf("                   SESSION SUMMARY\n");
@@ -73,24 +78,30 @@ void display_exit_message(struct Session session)
     printf("\nThank you for using Campus Library Borrowing System.\nGoodbye!\n");
 }
 
+// Tao Zirui - ACC2509038
 int find_book_by_id(const struct Book books[], int count, const char *id)
 {
+    // returns the book's index position or returns -1 if not found.
     for (int i = 0; i < count; i++)
         if (strcmp(books[i].id, id) == 0)
             return i;
     return -1;
 }
 
+// Tao Zirui - ACC2509038
 int find_member_by_id(const struct Member members[], int count, const char *id)
 {
+    // returns the members's index position or returns -1 if not found.
     for (int i = 0; i < count; i++)
         if (strcmp(members[i].id, id) == 0)
             return i;
     return -1;
 }
 
+// Tao Zirui - ACC2509038
 int check_extra_input(void)
 {
+    // disgards leftover characters and returns 1 if extra input is typed
     char ch;
     int extra = 0;
 
@@ -102,8 +113,10 @@ int check_extra_input(void)
     return extra;
 }
 
+// Tao Zirui - ACC2509038
 int read_id(char prompt[], char id[])
 {
+    // keeps reprompting until an id fits in 15 chars with no space, and returns 0 if end of while is reached
     while (1)
     {
         printf("%s", prompt);
@@ -115,8 +128,10 @@ int read_id(char prompt[], char id[])
     }
 }
 
+// Li Junyang - CST2609028
 int add_book(struct Book books[], int *book_count)
 {
+    // validates book inputed and adds to array
     printf("\n");
     printf("======================================================\n");
     printf("                     ADD NEW BOOK\n");
@@ -212,8 +227,11 @@ int add_book(struct Book books[], int *book_count)
     return 1;
 }
 
+// Yasser B M Ghannam - CST2609207
+
 int register_new_member(struct Member members[])
 {
+    // finds the first empty slot and checks for if ID is unique or not then saves a new member
     printf("\n");
     printf("======================================================\n");
     printf("                 REGISTER NEW MEMBER\n");
@@ -258,6 +276,7 @@ int register_new_member(struct Member members[])
                 continue;
             }
 
+            // Tao Zirui - ACC2509038
             while (1)
             {
                 char leftover;
@@ -296,22 +315,29 @@ int register_new_member(struct Member members[])
     }
 }
 
+// Tao Zirui - ACC2509038
+
 void print_book_table_header(void)
 {
+    // prints the header for book table
     printf("%-7s  %-39s  %-21s  %6s\n", "ID", "Title", "Author", "Avail");
     printf("-------------------------------------------------------------------------------\n");
 }
 
+// Tao Zirui - ACC2509038
 void print_book_row(const struct Book book)
 {
+    // prints rows for book table
     printf("%-7s  %-39s  %-21s  %3d/%-2d\n",
            book.id, book.title, book.author,
            book.available_copies, book.total_copies);
 }
 
+// Tao Zirui - ACC2509038
 
 void display_all_books(const struct Book books[], int book_count)
 {
+    // displays the book list for user
     printf("\n");
     printf("===============================================================================\n");
     printf("                               LIST OF ALL BOOKS\n");
@@ -323,14 +349,19 @@ void display_all_books(const struct Book books[], int book_count)
     printf("Total Books: %d\n", book_count);
 }
 
+// Tao Zirui - ACC2509038
 void lowercase(char text[])
 {
+    // converts all input to lowercase for search to work
     for (int i = 0; text[i] != '\0'; i++)
         text[i] = tolower(text[i]);
 }
 
+// Chen Zhigu - CST2609006
+
 void search_books(const struct Book books[], int book_count)
 {
+    // searches book by either id or title input
     printf("\n");
     printf("======================================================\n");
     printf("                     SEARCH BOOK\n");
@@ -428,8 +459,10 @@ void search_books(const struct Book books[], int book_count)
     }
 }
 
+// Tao Zirui - ACC2509038
 void print_loan_status(const struct Member member)
 {
+    // shows account status and borrow limit
     printf("Borrowing limit  : [");
     for (int i = 0; i < MAX_BORROW; i++)
         if (i < member.borrowed_count)
@@ -448,8 +481,11 @@ void print_loan_status(const struct Member member)
         printf("ACTIVE\n");
 }
 
+// Yasser B M Ghannam - CST2609207
+
 int borrow_book(struct Member members[], struct Book books[], int book_count)
 {
+    // checks if member and book are eligible, if yes then records the loan
     printf("\n");
     printf("======================================================\n");
     printf("                     BORROW BOOK\n");
@@ -595,9 +631,11 @@ int borrow_book(struct Member members[], struct Book books[], int book_count)
     }
 }
 
+// Tao Zirui - ACC2509038
 void print_borrowed_books(const struct Member member,
                           const struct Book books[], int book_count)
 {
+    // lists all books borrowed by the member 
     printf("------------------------------------------------------\n");
     printf("Borrowed Books:\n");
     if (member.borrowed_count == 0)
@@ -615,10 +653,11 @@ void print_borrowed_books(const struct Member member,
     }
 }
 
-
+// Li Junyang - CST260908   
 void remove_borrowed_book(struct Member members[], int member_index,
                                  int position)
 {
+    // deletes one borrowed id then shifts the other entries left so there is no gaps in array
     int last = members[member_index].borrowed_count - 1;
     for (int i = position; i < last; i++)
     {
@@ -629,9 +668,12 @@ void remove_borrowed_book(struct Member members[], int member_index,
     members[member_index].borrowed_count--;
 }
 
+// Li Junyang - CST2609028
+
 int return_book(struct Book books[], int book_count, struct Member members[],
                  int member_count)
 {
+    // processes all calculations and processes for returning a book, then prints receipt to user
     printf("\n");
     printf("======================================================\n");
     printf("                     RETURN BOOK\n");
@@ -719,9 +761,12 @@ int return_book(struct Book books[], int book_count, struct Member members[],
     return 1;
 }
 
+// Chen Zhigu - CST2609006
+
 void view_member_details(const struct Book books[], int book_count,
                          const struct Member members[], int member_count)
 {
+    // shows the user their unpaid fines, status and borrowed books
     printf("\n");
     printf("======================================================\n");
     printf("                    MEMBER DETAILS\n");
@@ -745,8 +790,11 @@ void view_member_details(const struct Book books[], int book_count,
         printf("Pay the outstanding fine before borrowing again.\n");
 }
 
+// Chen Zhigu - CST2609006
+
 long pay_fine(struct Member members[], int member_count)
 {
+    // accepts a valid fine payment and returns the amount paid in sen
     printf("\n");
     printf("======================================================\n");
     printf("                       PAY FINE\n");
@@ -788,6 +836,7 @@ long pay_fine(struct Member members[], int member_count)
             continue;
         }
 
+        // Tao Zirui - ACC2509038
         long payment = (long)(amount * 100 + 0.5);
         if (payment == 0 || amount * 100 < payment - 0.000001 ||
             amount * 100 > payment + 0.000001)
