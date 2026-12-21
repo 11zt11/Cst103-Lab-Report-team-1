@@ -302,57 +302,13 @@ void print_book_table_header(void)
     printf("-------------------------------------------------------------------------------\n");
 }
 
-static int wrap_column(const char text[], int start, char line[], int width)
-{
-    int length = 0;
-    while (length < width && text[start + length] != '\0')
-        length++;
-
-    if (text[start + length] != '\0')
-    {
-        int space = length;
-        while (space > 0 && text[start + space] != ' ')
-            space--;
-        if (space > 0)
-            length = space;
-    }
-
-    for (int i = 0; i < length; i++)
-        line[i] = text[start + i];
-    line[length] = '\0';
-
-    start += length;
-    while (text[start] == ' ')
-        start++;
-    return start;
-}
-
 void print_book_row(const struct Book book)
 {
-    char title[40];
-    char author[22];
-    int title_pos = 0;
-    int author_pos = 0;
-    int first_line = 1;
-
-    if (strlen(book.id) > 7)
-        printf("%s\n", book.id);
-
-    do
-    {
-        title_pos = wrap_column(book.title, title_pos, title, 39);
-        author_pos = wrap_column(book.author, author_pos, author, 21);
-        if (first_line)
-        {
-            const char *id = strlen(book.id) > 7 ? "" : book.id;
-            printf("%-7s  %-39s  %-21s  %3d/%-2d\n", id, title, author,
-                   book.available_copies, book.total_copies);
-            first_line = 0;
-        }
-        else
-            printf("%9s%-39s  %s\n", "", title, author);
-    } while (book.title[title_pos] != '\0' || book.author[author_pos] != '\0');
+    printf("%-7s  %-39s  %-21s  %3d/%-2d\n",
+           book.id, book.title, book.author,
+           book.available_copies, book.total_copies);
 }
+
 
 void display_all_books(const struct Book books[], int book_count)
 {
@@ -638,16 +594,10 @@ void print_borrowed_books(const struct Member member,
         const char *id = member.borrowed_book_ids[i];
         int index = find_book_by_id(books, book_count, id);
         const char *title = index == -1 ? "(title unavailable)" : books[index].title;
-        char part[34];
-        int pos = wrap_column(title, 0, part, 33);
-        printf(" %d. %-15s  %s\n", i + 1, id, part);
-        while (title[pos] != '\0')
-        {
-            pos = wrap_column(title, pos, part, 33);
-            printf("%21s%s\n", "", part);
-        }
+        printf(" %d. %-15s  %s\n", i + 1, id, title);
     }
 }
+
 
 static void remove_borrowed_book(struct Member members[], int member_index,
                                  int position)
@@ -733,14 +683,7 @@ int return_book(struct Book books[], int book_count, struct Member members[],
     printf("======================================================\n");
     printf("Member ID        : %s\n", members[member_index].id);
     printf("Book ID          : %s\n", books[book_index].id);
-    char title[36];
-    int pos = wrap_column(books[book_index].title, 0, title, 35);
-    printf("Title            : %s\n", title);
-    while (books[book_index].title[pos] != '\0')
-    {
-        pos = wrap_column(books[book_index].title, pos, title, 35);
-        printf("%19s%s\n", "", title);
-    }
+    printf("Title            : %s\n", books[book_index].title);
     printf("------------------------------------------------------\n");
     printf("Loan period      : %d days\n", LOAN_DAYS);
     printf("Days kept        : %d\n", days);
