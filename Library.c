@@ -511,6 +511,7 @@ int borrow_book(struct Member members[], struct Book books[], int book_count)
             return 0;
         }
 
+        // keeps track of books borrowed and notes if there are outstanding fines
         for (int i = 0; i < MAX_MEMBERS; i++)
         {
             if (strcmp(member_check, members[i].id) == 0)
@@ -538,6 +539,7 @@ int borrow_book(struct Member members[], struct Book books[], int book_count)
             }
         }
 
+        // runs checks and does the correct action promptly
         if (match == 0)
         {
             printf("No member found with the member ID. Please try again.\n");
@@ -558,6 +560,7 @@ int borrow_book(struct Member members[], struct Book books[], int book_count)
         break;
     }
 
+    // validates books and checks for available copies or if the book was borrowed
     while (1)
     {
         int match = 0, valid = 1, number = -1;
@@ -591,6 +594,7 @@ int borrow_book(struct Member members[], struct Book books[], int book_count)
             }
         }
 
+        // runs checks and does the correct action promptly
         if (valid == 0)
             continue;
 
@@ -684,6 +688,7 @@ int return_book(struct Book books[], int book_count, struct Member members[],
     if (read_id("Member ID        : ", member_id) == 0)
         return 0;
 
+    // finds member by id then checks if member exists in structure or not
     int member_index = find_member_by_id(members, member_count, member_id);
     if (member_index == -1)
     {
@@ -775,6 +780,7 @@ void view_member_details(const struct Book books[], int book_count,
     if (read_id("Member ID        : ", member_id) == 0)
         return;
 
+    // records index of matched members, then display user information
     int index = find_member_by_id(members, member_count, member_id);
     if (index == -1)
     {
@@ -815,6 +821,7 @@ long pay_fine(struct Member members[], int member_count)
     if (balance == 0)
         return 0;
 
+    // asks user for input, check if input is valid then display a message accordingly
     while (1)
     {
         double amount;
@@ -837,6 +844,7 @@ long pay_fine(struct Member members[], int member_count)
         }
 
         // Tao Zirui - ACC2509038
+        // checks if the amount is compliant with critieria
         long payment = (long)(amount * 100 + 0.5);
         if (payment == 0 || amount * 100 < payment - 0.000001 ||
             amount * 100 > payment + 0.000001)

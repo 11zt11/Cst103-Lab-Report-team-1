@@ -1,6 +1,8 @@
 #include "Library.h"
 #include <stdio.h>
 
+// Marwah Altahan - CST2609202
+
 int main(void)
 {
     struct Book books[MAX_BOOKS] = {0};
