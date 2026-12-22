@@ -21,7 +21,7 @@ int load_sample_books(struct Book books[])
     return count;
 }
 
-// Altahan Marwah - CST2609202
+// Marwah Altahan - CST2609202
 void display_menu(const struct Book books[], int book_count,
                   const struct Member members[])
 {
@@ -138,6 +138,7 @@ int add_book(struct Book books[], int *book_count)
     printf("======================================================\n");
     struct Book book = {0};
 
+    // runs checks and does corresponding return action
     if (*book_count >= MAX_BOOKS)
     {
         printf("Book storage is full.\n");
@@ -246,6 +247,7 @@ int register_new_member(struct Member members[])
 
             int status = read_id("Member ID        : ", temp);
         
+            // runs checks and returns corresponding values
             if (status == 0)
             {
                 return 0;
@@ -256,6 +258,7 @@ int register_new_member(struct Member members[])
                 return 0;
             }
 
+            // checks if ID already exists, or if it is an empty slot
             for (int i = 0; i < MAX_MEMBERS; i++)
             {
                 if (strcmp(temp, members[i].id) == 0)
@@ -271,6 +274,7 @@ int register_new_member(struct Member members[])
                 }
             }
 
+            // skips iteration if valid equals to zero
             if (valid == 0)
             {
                 continue;
@@ -436,6 +440,7 @@ void search_books(const struct Book books[], int book_count)
                 match = 1;
         }
 
+        // prints result table if book is found
         if (match)
         {
             if (found == 0)
@@ -846,8 +851,7 @@ long pay_fine(struct Member members[], int member_count)
         // Tao Zirui - ACC2509038
         // checks if the amount is compliant with critieria
         long payment = (long)(amount * 100 + 0.5);
-        if (payment == 0 || amount * 100 < payment - 0.000001 ||
-            amount * 100 > payment + 0.000001)
+        if (amount != payment / 100.0)
         {
             printf("Enter a positive amount with at most two decimal places.\n");
             continue;
