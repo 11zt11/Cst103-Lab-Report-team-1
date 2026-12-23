@@ -237,6 +237,7 @@ int register_new_member(struct Member members[])
     printf("======================================================\n");
     printf("                 REGISTER NEW MEMBER\n");
     printf("======================================================\n");
+    // Clear prompting for escape number input to allow user to exit early
     printf("Enter 1 at an ID prompt to return to the menu.\n\n");
     while (1)
     {
@@ -245,24 +246,29 @@ int register_new_member(struct Member members[])
             char temp[MEMBER_ID_SIZE];
             int index = -1, valid = 1;
 
+            // Clear prompting for member ID input and run ID validity check
             int status = read_id("Member ID        : ", temp);
         
             // runs checks and returns corresponding values
             if (status == 0)
             {
+                // return 0 in case of spaces or input too long to prevent spaces or overflow
                 return 0;
             }
 
             if (strcmp(temp, "1") == 0)
             {
+                // return 0 in case user chooses to exit to prevent endless loop
                 return 0;
             }
 
             // checks if ID already exists, or if it is an empty slot
             for (int i = 0; i < MAX_MEMBERS; i++)
             {
+                // existing member ID validated to prevent duplicate entry
                 if (strcmp(temp, members[i].id) == 0)
                 {
+                    // ID already exists error displayed to update user, and sets valid to zero
                     printf("ID already exists.\n");
                     valid = 0;
                     break;
@@ -283,9 +289,11 @@ int register_new_member(struct Member members[])
             // Tao Zirui - ACC2509038
             while (1)
             {
+                // Member name length validated to prevent overflow
                 char leftover;
                 int length = 0;
                 int too_long = 0;
+                // Clear prompting for member name input
                 printf("Member name      : ");
                 if (scanf(" %c", &leftover) != 1)
                     return 0;
@@ -304,15 +312,18 @@ int register_new_member(struct Member members[])
                 members[index].name[length] = '\0';
                 if (too_long == 0)
                     break;
+                // Input too long error displayed to update user
                 printf("Input is too long.\n");
             }
 
             strcpy(members[index].id, temp);
+            // Successful member registeration success message displayed to update user
             printf("\nMember registered successfully!\n");
             return 1;
         }
         else
         {
+            // Full member storage error displayed to update user
             printf("Member storage is full.\n");
             return 0;
         }
@@ -873,3 +884,4 @@ long pay_fine(struct Member members[], int member_count)
 // Operation **** calculated to prevent *****
 // Only displaying ***** for privacy, other used variables are kept private.
 // **** error displayed to update user
+// **** success message displayed to update user
