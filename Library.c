@@ -515,15 +515,18 @@ int borrow_book(struct Member members[], struct Book books[], int book_count)
     {
         int match = 0, fines = 0;
 
+        // Clear prompting for member ID input and run ID validity check
         int status = read_id("Member ID        : ", member_check);
         
         if (status == 0)
         {
+            // return 0 in case of spaces or input too long to prevent spaces or overflow
             return 0;
         }
 
         if (strcmp(member_check, "1") == 0)
         {
+            // return 0 in case user chooses to exit to prevent endless loop
             return 0;
         }
 
@@ -543,11 +546,13 @@ int borrow_book(struct Member members[], struct Book books[], int book_count)
                     j++;
                 }
 
+                // Clear prompting for member name input
                 printf("Member name      : %s\n", members[i].name);
                 print_loan_status(members[i]);
 
                 if (members[i].outstanding_fine > 0)
                 {
+                    // sets fine switch value to 1 in case an outstanding fine is found
                     fines = 1;
                 }
 
@@ -557,19 +562,26 @@ int borrow_book(struct Member members[], struct Book books[], int book_count)
 
         // runs checks and does the correct action promptly
         if (match == 0)
-        {
+        {   
+            // No matching member ID found error displayed to update user
             printf("No member found with the member ID. Please try again.\n");
             continue;
         }
 
         if (fines == 1)
         {
+            // Outstanding fee validated to prevent borrowing against policy
+
+            // Outstanding fee error displayed to update user
             printf("Please pay the outstanding fine before borrowing.\n");
             continue;
         }
 
         if (books_borrowed == MAX_BORROW)
         {
+            // Borrow limit validated to prevent overborrowing
+
+            // Borrow limit reached error displayed to update user
             printf("Borrow limit reached.\n");
             continue;
         }
@@ -581,15 +593,19 @@ int borrow_book(struct Member members[], struct Book books[], int book_count)
     {
         int match = 0, valid = 1, number = -1;
 
+        // Clear prompting for Book ID input
         int status = read_id("Book ID          : ", temp_books);
         
+
         if (status == 0)
         {
+            // return 0 in case of spaces or input too long to prevent spaces or overflow
             return 0;
         }
 
         if (strcmp(temp_books, "1") == 0)
         {
+            // return 0 in case user chooses to exit to prevent endless loop
             return 0;
         }
 
@@ -600,8 +616,10 @@ int borrow_book(struct Member members[], struct Book books[], int book_count)
                 match = 1;
                 number = i;
 
+                // Checks if there are any avauilable copies of requested book
                 if (books[i].available_copies <= 0)
                 {
+                    // No available book copies error displayed to update user
                     printf("No available copies of \"%s\".\n", books[i].title);
                     valid = 0;
                     break;
@@ -611,21 +629,27 @@ int borrow_book(struct Member members[], struct Book books[], int book_count)
         }
 
         // runs checks and does the correct action promptly
+
+        // skips iteration if valid equals to zero
         if (valid == 0)
             continue;
 
         for (int i = 0; i < MAX_BORROW; i++)
         {
+            // Book already borrowed validated to prevent dublicate borrowing
             if (strcmp(temp_books, members[index].borrowed_book_ids[i]) == 0)
             {
+                // Book already borrowed error displayed to update user
                 printf("You already borrowed this book.\n");
                 valid = 0;
                 break;
             }
         }
 
+        // Existing book validated to prevent borrowing non existant book
         if (match == 0)
         {
+            // No book found with the book ID error displayed to update user
             printf("No book found with the book ID. Please try again.\n");
             continue;
         }
@@ -637,11 +661,15 @@ int borrow_book(struct Member members[], struct Book books[], int book_count)
                 if (members[index].borrowed_book_ids[i][0] == 0)
                 {
                     strcpy(members[index].borrowed_book_ids[i], temp_books);
+                    // Operation of increasing borrowed count calculated to prevent mismatching borrow count
                     members[index].borrowed_count++;
+                    // Operation of reducing available copies calculated to prevent false stock
                     books[number].available_copies--;
                     printf("------------------------------------------------------\n");
+                    // Book borrowed success message displayed to update user
                     printf("Book borrowed successfully.\nTitle            : %s\n",
                            books[number].title);
+                    // Only displaying loan period of book for privacy, other used variables are kept private.
                     printf("Loan period      : %d days\n", LOAN_DAYS);
                     return 1;
                 }
