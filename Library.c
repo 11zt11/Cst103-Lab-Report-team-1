@@ -133,19 +133,20 @@ int read_id(char prompt[], char id[])
 // Li Junyang - CST2609028
 int add_book(struct Book books[], int *book_count)
 {
-    // validates book inputed and adds to array
     printf("\n");
     printf("======================================================\n");
     printf("                     ADD NEW BOOK\n");
     printf("======================================================\n");
     struct Book book = {0};
 
-    // runs checks and does corresponding return action
+   // Book storage validated to prevent exceeding MAX_BOOKS capacity
     if (*book_count >= MAX_BOOKS)
     {
+        // Book storage full error displayed to update user
         printf("Book storage is full.\n");
         return 0;
     }
+    // Clear prompting for book ID input and run ID validity check
     if (read_id("Book ID          : ", book.id) == 0)
         return 0;
     if (strcmp(book.id, "1") == 0)
@@ -212,6 +213,7 @@ int add_book(struct Book books[], int *book_count)
 
     while (1)
     {
+        // Clear prompting for copies input
         printf("Copies (1-10)    : ");
         int result = scanf("%d", &book.total_copies);
         if (result == EOF)
@@ -220,12 +222,14 @@ int add_book(struct Book books[], int *book_count)
         if (result == 1 && extra == 0 &&
             book.total_copies >= MIN_COPIES && book.total_copies <= MAX_COPIES)
             break;
+        // Invalid copies error displayed to update user
         printf("Enter a whole number from %d to %d.\n", MIN_COPIES, MAX_COPIES);
     }
-
+// Operation of setting available copies calculated to prevent false stock
     book.available_copies = book.total_copies;
     books[*book_count] = book;
     (*book_count)++;
+    // Book added success message displayed to update user
     printf("\nBook successfully added!\n");
     return 1;
 }
@@ -752,10 +756,11 @@ int return_book(struct Book books[], int book_count, struct Member members[],
     if (read_id("Member ID        : ", member_id) == 0)
         return 0;
 
-    // finds member by id then checks if member exists in structure or not
+   // Member existence validated to prevent processing an unknown member
     int member_index = find_member_by_id(members, member_count, member_id);
     if (member_index == -1)
     {
+        // Member not found error displayed to update user
         printf("Member not found.\n");
         return 0;
     }
@@ -804,7 +809,7 @@ int return_book(struct Book books[], int book_count, struct Member members[],
         late_days = days - LOAN_DAYS;
     else
         late_days = 0;
-
+    // Fine (RM) charged for overdue days and accumulated into the outstanding balance
     double fine = late_days * FINE_PER_DAY;
     double previous = members[member_index].outstanding_fine;
     members[member_index].outstanding_fine += fine;
