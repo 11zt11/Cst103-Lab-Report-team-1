@@ -17,6 +17,8 @@
 #define AUTHOR_SIZE 80
 #define MEMBER_NAME_SIZE 80
 
+// declaring structures
+
 struct Book
 {
     char id[BOOK_ID_SIZE];
@@ -56,6 +58,8 @@ enum MenuChoice
     MENU_VIEW_MEMBER = 7,
     MENU_PAY_FINE = 8
 };
+
+// declaring prototypes
 
 int load_sample_books(struct Book books[]);
 void display_menu(const struct Book books[], int book_count,
