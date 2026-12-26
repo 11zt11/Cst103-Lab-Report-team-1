@@ -704,7 +704,7 @@ void print_borrowed_books(const struct Member member,
     }
 }
 
-// Li Junyang - CST260908   
+// Tao Zirui - ACC2509038
 void remove_borrowed_book(struct Member members[], int member_index,
                                  int position)
 {
