@@ -872,6 +872,7 @@ long pay_fine(struct Member members[], int member_count)
     while (1)
     {
         double amount;
+        // Clear prompting for payment amount input
         printf("Payment amount   : RM ");
         int result = scanf("%lf", &amount);
         if (result == EOF)
