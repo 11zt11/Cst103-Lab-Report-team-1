@@ -133,16 +133,16 @@ int read_id(char prompt[], char id[])
 // Li Junyang - CST2609028
 int add_book(struct Book books[], int *book_count)
 {
-    // validates book inputed and adds to array
     printf("\n");
     printf("======================================================\n");
     printf("                     ADD NEW BOOK\n");
     printf("======================================================\n");
     struct Book book = {0};
 
-    // runs checks and does corresponding return action
+   // Book storage validated to prevent exceeding MAX_BOOKS capacity
     if (*book_count >= MAX_BOOKS)
     {
+        // Book storage full error displayed to update user
         printf("Book storage is full.\n");
         return 0;
     }
@@ -735,10 +735,11 @@ int return_book(struct Book books[], int book_count, struct Member members[],
     if (read_id("Member ID        : ", member_id) == 0)
         return 0;
 
-    // finds member by id then checks if member exists in structure or not
+   // Member existence validated to prevent processing an unknown member
     int member_index = find_member_by_id(members, member_count, member_id);
     if (member_index == -1)
     {
+        // Member not found error displayed to update user
         printf("Member not found.\n");
         return 0;
     }
