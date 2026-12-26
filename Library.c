@@ -675,6 +675,7 @@ int borrow_book(struct Member members[], struct Book books[], int book_count)
                 }
             }
         }
+        // return 0 in case borrowing conditions are not met to prevent false book borrowing.
         return 0;
     }
 }
