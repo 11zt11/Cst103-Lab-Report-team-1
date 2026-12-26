@@ -34,6 +34,7 @@ void display_menu(const struct Book books[], int book_count,
     int on_loan = 0;
     int registered = 0;
 
+    // totals calculated from current arrays to prevent outdated numbers
     for (int i = 0; i < book_count; i++)
         available += books[i].available_copies;
 
@@ -44,6 +45,7 @@ void display_menu(const struct Book books[], int book_count,
         on_loan += members[i].borrowed_count;
     }
 
+    // Only displaying summary counts for titles, members, on loan, and available for privacy, other used variables are kept private.
     printf("  Titles       Members       On loan       Available\n");
     printf("  %6d       %7d       %7d       %9d\n",
            book_count, registered, on_loan, available);

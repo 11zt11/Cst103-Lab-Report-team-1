@@ -16,8 +16,10 @@ int main(void)
         display_menu(books, book_count, members);
         while (1)
         {
+            // Clear prompting for choice input
             printf("Enter your choice: ");
             int result = scanf("%d", &choice);
+            // choice input validated to prevent input of non-numeric choices
             if (result == EOF)
             {
                 choice = MENU_EXIT;
@@ -27,6 +29,7 @@ int main(void)
             if (result == 1 && extra == 0 &&
                 choice >= MENU_EXIT && choice <= MENU_PAY_FINE)
                 break;
+            // whole number error displayed to update user, with request to insert correct value
             printf("Enter a whole number from %d to %d.\n", MENU_EXIT, MENU_PAY_FINE);
         }
         if (choice == MENU_EXIT)
@@ -66,5 +69,6 @@ int main(void)
     }
 
     display_exit_message(session);
+    // Returns 0 to signal successful termination of the program
     return 0;
 }
