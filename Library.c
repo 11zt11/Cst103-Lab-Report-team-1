@@ -391,14 +391,18 @@ void search_books(const struct Book books[], int book_count)
     int found = 0;
     char query[TITLE_SIZE];
 
+    // Search option menu displayed before prompting
     printf("  1. Book ID\n  2. Title keyword\n");
     printf("------------------------------------------------------\n");
+    // Loop repeated until a valid search option is entered
     while (1)
     {
         printf("Search option    : ");
         int result = scanf("%d", &choice);
+        // Returns in case of end of input to prevent further processing
         if (result == EOF)
             return;
+        // Extra characters validated to prevent invalid input
         int extra = check_extra_input();
         if (result == 1 && extra == 0 &&
             choice >= 1 && choice <= 2)
@@ -410,6 +414,7 @@ void search_books(const struct Book books[], int book_count)
         prompt = "Book ID          : ";
     else
         prompt = "Title keyword    : ";
+    // Loop repeated until a query that fits the buffer is entered
     
     while (1)
     {
@@ -417,8 +422,10 @@ void search_books(const struct Book books[], int book_count)
         int length = 0;
         int too_long = 0;
         printf("%s", prompt);
+        // Returns in case of end of input to prevent further processing
         if (scanf(" %c", &ch) != 1)
             return;
+        // Characters read one by one until newline is reached
         while (ch != '\n')
         {
             if (length < TITLE_SIZE - 1)
@@ -427,19 +434,23 @@ void search_books(const struct Book books[], int book_count)
                 length++;
             }
             else
-                too_long = 1;
+                too_long = 1;    
+            // Excess characters flagged instead of stored
             if (scanf("%c", &ch) != 1)
                 break;
         }
-        query[length] = '\0';
+        query[length] = '\0';     
+        // Null terminator appended to complete the string
         if (too_long == 0)
             break;
         printf("Input is too long.\n");
+        // Error displayed to update user
     }
 
     if (choice == 2)
         lowercase(query);
-
+    // Keyword converted to lowercase for case-insensitive matching
+    // Every book record examined from index 0 until book_count is reached
     for (int i = 0; i < book_count; i++)
     {
         int match = 0;
@@ -451,13 +462,17 @@ void search_books(const struct Book books[], int book_count)
         else
         {
             char title[TITLE_SIZE];
+            // Temporary copy created so the original title stays unchanged
             strcpy(title, books[i].title);
             lowercase(title);
+            // Copy converted to lowercase before comparison
+            // Title copy searched for the keyword using strstr
             if (strstr(title, query) != NULL)
                 match = 1;
         }
 
         // prints result table if book is found
+        // Table header printed only once before the first matching row
         if (match)
         {
             if (found == 0)
@@ -474,10 +489,12 @@ void search_books(const struct Book books[], int book_count)
     }
     if (found == 0)
         printf("No book found.\n");
+        // Error displayed to update user
     else
     {
         printf("-------------------------------------------------------------------------------\n");
         printf("%d book(s) found.\n", found);
+        // Total number of matches displayed
     }
 }
 
@@ -828,11 +845,14 @@ void view_member_details(const struct Book books[], int book_count,
     printf("======================================================\n");
     printf("                    MEMBER DETAILS\n");
     printf("======================================================\n");
+    // MEMBER DETAILS banner displayed before prompting
     char member_id[MEMBER_ID_SIZE];
+    // Member ID read for record lookup; returns in case of invalid input
     if (read_id("Member ID        : ", member_id) == 0)
         return;
 
     // records index of matched members, then display user information
+    // Member record index recorded after matching member ID
     int index = find_member_by_id(members, member_count, member_id);
     if (index == -1)
     {
@@ -860,34 +880,38 @@ long pay_fine(struct Member members[], int member_count)
     char member_id[MEMBER_ID_SIZE];
     if (read_id("Member ID        : ", member_id) == 0)
         return 0;
-
+    // Member record index recorded after matching member ID
     int index = find_member_by_id(members, member_count, member_id);
     if (index == -1)
     {
-        printf("Member not found.\n");
+        printf("Member not found.\n");    // Error displayed to update user
         return 0;
     }
-
+    // Outstanding fine converted to sen to prevent floating point rounding error
     long balance = (long)(members[index].outstanding_fine * 100 + 0.5);
     printf("Outstanding fine : RM %.2f\n", members[index].outstanding_fine);
     if (balance == 0)
         return 0;
 
     // asks user for input, check if input is valid then display a message accordingly
+    // Loop repeated until a valid payment amount is entered
     while (1)
     {
         double amount;
         // Clear prompting for payment amount input
         printf("Payment amount   : RM ");
         int result = scanf("%lf", &amount);
+        // Returns 0 in case of end of input to prevent further processing
         if (result == EOF)
             return 0;
+        // Extra characters validated to prevent invalid input
         int extra = check_extra_input();
 
         if (result != 1 || extra == 1 || !(amount > 0))
         {
             printf("Enter a positive amount with at most two decimal places.\n");
             continue;
+            // Payment amount compared with balance to prevent overpayment
         }
         if (amount > balance / 100.0)
         {
