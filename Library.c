@@ -15,6 +15,7 @@ int load_sample_books(struct Book books[])
         {"B1004", "C Programming: A Modern Approach", "King", 2, 2},
         {"B1005", "The C Programming Language", "Kernighan and Ritchie", 4, 4}
     };
+    // Sample book count calculated from the array to prevent an incorrect total
     int count = sizeof(samples) / sizeof(samples[0]);
     for (int i = 0; i < count; i++)
         books[i] = samples[i];
@@ -70,10 +71,12 @@ void display_exit_message(struct Session session)
     printf("======================================================\n");
     printf("                   SESSION SUMMARY\n");
     printf("======================================================\n");
+    // Only displaying session totals for privacy; individual member records are not shown
     printf("  Books added             %8d\n", session.books_added);
     printf("  Members registered      %8d\n", session.members_registered);
     printf("  Books borrowed          %8d\n", session.books_borrowed);
     printf("  Books returned          %8d\n", session.books_returned);
+    // Total fines collected calculated in RM and sen to prevent rounding errors in the display
     printf("  Fines collected         RM %ld.%02ld\n",
            session.collected_cents / 100, session.collected_cents % 100);
     printf("------------------------------------------------------\n");
@@ -84,6 +87,7 @@ void display_exit_message(struct Session session)
 int find_book_by_id(const struct Book books[], int count, const char *id)
 {
     // returns the book's index position or returns -1 if not found.
+    // Book ID checked to prevent using the wrong book record
     for (int i = 0; i < count; i++)
         if (strcmp(books[i].id, id) == 0)
             return i;
@@ -94,6 +98,7 @@ int find_book_by_id(const struct Book books[], int count, const char *id)
 int find_member_by_id(const struct Member members[], int count, const char *id)
 {
     // returns the members's index position or returns -1 if not found.
+    // Member ID checked to prevent using the wrong member record
     for (int i = 0; i < count; i++)
         if (strcmp(members[i].id, id) == 0)
             return i;
@@ -109,6 +114,7 @@ int check_extra_input(void)
 
     while (scanf("%c", &ch) == 1 && ch != '\n')
     {
+        // Extra input validated to prevent accepting invalid characters
         if (ch != ' ' && ch != '\t' && ch != '\r')
             extra = 1;
     }
@@ -121,11 +127,15 @@ int read_id(char prompt[], char id[])
     // keeps reprompting until an id fits in 15 chars with no space, and returns 0 if end of while is reached
     while (1)
     {
+        // Clear prompting for ID input
         printf("%s", prompt);
+        // ID length limited to prevent writing outside the array
         if (scanf("%15s", id) != 1)
             return 0;
+        // Remaining input validated to prevent accepting incomplete IDs
         if (check_extra_input() == 0)
             return 1;
+        // Invalid ID error displayed to update user
         printf("Input is too long or contains spaces.\n");
     }
 }
@@ -349,6 +359,7 @@ void print_book_table_header(void)
 void print_book_row(const struct Book book)
 {
     // prints rows for book table
+    // Only displaying book details and stock; member records are not shown
     printf("%-7s  %-39s  %-21s  %3d/%-2d\n",
            book.id, book.title, book.author,
            book.available_copies, book.total_copies);
@@ -364,6 +375,7 @@ void display_all_books(const struct Book books[], int book_count)
     printf("                               LIST OF ALL BOOKS\n");
     printf("===============================================================================\n");
     print_book_table_header();
+    // Only displaying stored book records to prevent showing empty array entries
     for (int i = 0; i < book_count; i++)
         print_book_row(books[i]);
     printf("-------------------------------------------------------------------------------\n");
@@ -374,6 +386,7 @@ void display_all_books(const struct Book books[], int book_count)
 void lowercase(char text[])
 {
     // converts all input to lowercase for search to work
+    // Letters converted to lowercase to prevent case differences from affecting the search
     for (int i = 0; text[i] != '\0'; i++)
         text[i] = tolower(text[i]);
 }
@@ -502,6 +515,7 @@ void search_books(const struct Book books[], int book_count)
 void print_loan_status(const struct Member member)
 {
     // shows account status and borrow limit
+    // Only displaying borrowing count and account status here for privacy
     printf("Borrowing limit  : [");
     for (int i = 0; i < MAX_BORROW; i++)
         if (i < member.borrowed_count)
@@ -512,6 +526,7 @@ void print_loan_status(const struct Member member)
     printf("] %d/%d\n", member.borrowed_count, MAX_BORROW);
 
     printf("Account status   : ");
+    // Outstanding fine and borrowing limit checked to show the correct account status
     if (member.outstanding_fine > 0)
         printf("SUSPENDED\n");
     else if (member.borrowed_count >= MAX_BORROW)
@@ -708,6 +723,7 @@ void print_borrowed_books(const struct Member member,
                           const struct Book books[], int book_count)
 {
     // lists all books borrowed by the member 
+    // Only displaying borrowed book IDs and titles; other member details are not shown here
     printf("------------------------------------------------------\n");
     printf("Borrowed Books:\n");
     if (member.borrowed_count == 0)
@@ -717,6 +733,7 @@ void print_borrowed_books(const struct Member member,
         const char *id = member.borrowed_book_ids[i];
         int index = find_book_by_id(books, book_count, id);
         const char *title;
+        // Book index validated to prevent accessing a missing book record
         if (index == -1)
             title = "(title unavailable)";
         else
@@ -730,12 +747,14 @@ void remove_borrowed_book(struct Member members[], int member_index,
                                  int position)
 {
     // deletes one borrowed id then shifts the other entries left so there is no gaps in array
+    // Last borrowed book position calculated to prevent shifting past the loan list
     int last = members[member_index].borrowed_count - 1;
     for (int i = position; i < last; i++)
     {
         strcpy(members[member_index].borrowed_book_ids[i],
                members[member_index].borrowed_book_ids[i + 1]);
     }
+    // Last slot cleared and borrowed count reduced to prevent an incorrect loan count
     members[member_index].borrowed_book_ids[last][0] = '\0';
     members[member_index].borrowed_count--;
 }
@@ -922,15 +941,20 @@ long pay_fine(struct Member members[], int member_count)
 
         // Tao Zirui - ACC2509038
         // checks if the amount is compliant with critieria
+        // RM payment converted to sen to prevent rounding errors when updating the balance
         long payment = (long)(amount * 100 + 0.5);
+        // Payment amount validated to prevent accepting more than two decimal places
         if (amount != payment / 100.0)
         {
+            // Invalid payment error displayed to update user
             printf("Enter a positive amount with at most two decimal places.\n");
             continue;
         }
 
+        // Remaining fine calculated in sen to prevent an incorrect balance
         members[index].outstanding_fine = (balance - payment) / 100.0;
         printf("------------------------------------------------------\n");
+        // Payment success message displayed to update user
         printf("Payment received.\nOutstanding fine : RM %.2f\n",
                members[index].outstanding_fine);
         return payment;
